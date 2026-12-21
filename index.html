@@ -283,6 +283,17 @@ footer .m{font-family:'Playfair Display',serif;font-size:22px;color:var(--bege);
 .moneda{font-size:15px;opacity:.75;margin:-20px 0 26px}
 @media (max-width:860px){.ad{grid-template-columns:1fr}}
 </style>
+<!-- Meta Pixel (66 Libros) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','2684926988636232');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2684926988636232&ev=PageView&noscript=1"/></noscript>
 </head>
 <body>
 
@@ -586,12 +597,19 @@ footer .m{font-family:'Playfair Display',serif;font-size:22px;color:var(--bege);
   // Enlace de pago (Hotmart): pegar aquí cuando esté listo.
   var CHECKOUT = 'https://pay.hotmart.com/R109101417R?checkoutMode=10';
   document.querySelectorAll('[data-checkout]').forEach(function(a){
-    if (CHECKOUT) { a.href = CHECKOUT; }
+    if (CHECKOUT) {
+      // Repassa UTMs e fbclid do anuncio para o checkout (rastreio de origem na Hotmart)
+      var q = location.search.replace(/^\?/, '');
+      a.href = CHECKOUT + (q ? '&' + q : '');
+      a.addEventListener('click', function(){ if (window.fbq) fbq('trackCustom', 'ClicCheckout'); });
+    }
     else { a.href = '#oferta'; a.addEventListener('click', function(e){ e.preventDefault(); }); a.title = 'Enlace de pago aún no definido'; }
   });
 
   var topo = document.getElementById('topo'), prog = document.getElementById('progresso'), fixo = document.getElementById('fixo');
   var oferta = document.getElementById('oferta');
+  // ViewContent quando a pessoa chega na oferta
+  var vcOk=false; new IntersectionObserver(function(es){ if(!vcOk && es[0].isIntersecting && window.fbq){ vcOk=true; fbq('track','ViewContent',{content_name:'66 Libros, Una Historia',value:9.90,currency:'USD'}); } },{threshold:.3}).observe(oferta);
   function onScroll(){
     var y = window.scrollY, h = document.documentElement.scrollHeight - innerHeight;
     prog.style.width = (h > 0 ? (y / h * 100) : 0) + '%';
