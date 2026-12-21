@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>66 Libros, Una Historia · La Biblia conectada con un hilo</title>
+<meta name="description" content="Descubre el hilo que une Génesis con Apocalipsis y lee la Biblia sin perderte. 9 clases en video + e-book con el pastor Fernando Batista.">
+<meta property="og:title" content="66 libros. Una sola historia.">
+<meta property="og:description" content="¿Empezaste a leer la Biblia… y lo dejaste? Descubre el hilo que une Génesis con Apocalipsis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+/* ===== Paleta "Terra viva" (aprovada em 2026-12-18) ===== */
+:root{
+  --azul:#3D5A80; --azul-esc:#2E4664; --azul-mais:#243952;
+  --terra:#E07A5F; --terra-esc:#C9654B;
+  --mostarda:#F2CC8F; --oliva:#6A994E;
+  --bege:#FAF3E6; --bege-2:#F3E8D3; --papel:#FDF8EE;
+  --texto:#2B2D42; --suave:#5C5F73;
+  --raio:22px;
+  --sombra:0 18px 50px -20px rgba(43,45,66,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:var(--texto);background:var(--bege);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+.serif{font-family:'Playfair Display',Georgia,serif}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;line-height:1.1;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(32px,6vw,54px);font-weight:700}
+.kicker{display:inline-block;font-weight:800;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--terra)}
+.lead{font-size:clamp(18px,2.4vw,22px);color:var(--suave)}
+em.fio,.hl{font-style:normal;color:var(--terra)}
+section{position:relative;padding:clamp(72px,11vw,130px) 0}
+.center{text-align:center}
+.grid>*,.duas>*,.cards3>*,.lista>*{min-width:0}
+
+/* ===== Botão ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:'Nunito',sans-serif;font-weight:900;font-size:18px;letter-spacing:.01em;
+  color:#fff;background:linear-gradient(180deg,#E8876D,var(--terra) 55%,var(--terra-esc));border:0;border-radius:999px;padding:18px 34px;text-decoration:none;cursor:pointer;
+  box-shadow:0 12px 30px -10px rgba(224,122,95,.75),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s,box-shadow .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);box-shadow:0 18px 40px -12px rgba(224,122,95,.85),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn .preco{font-weight:800;opacity:.92;padding-left:12px;border-left:1px solid rgba(255,255,255,.45)}
+.nota-btn{font-size:14px;color:var(--suave);margin-top:14px}
+
+/* ===== Topo de vidro + progresso ===== */
+.topo{position:fixed;inset:0 0 auto 0;z-index:50;height:60px;display:flex;align-items:center;
+  background:rgba(250,243,230,.72);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid rgba(61,90,128,.10);
+  transform:translateY(-100%);transition:transform .35s}
+.topo.on{transform:none}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.topo .marca{font-family:'Playfair Display',serif;font-weight:700;font-size:18px}
+.topo .marca span{color:var(--terra)}
+.topo .btn{padding:10px 20px;font-size:15px}
+.progresso{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:var(--terra);border-radius:0 3px 3px 0}
+
+/* ===== Botão fixo no celular ===== */
+.fixo{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;transform:translateY(140%);transition:transform .35s}
+.fixo.on{transform:none}
+.fixo .btn{width:100%;padding:16px 20px;font-size:17px}
+@media (max-width:760px){.fixo{display:block}.topo .btn{display:none}}
+
+/* ===== Abertura ===== */
+.hero{min-height:100svh;display:flex;align-items:center;padding:110px 0 90px;
+  background:radial-gradient(ellipse 70% 55% at 80% 15%,rgba(242,204,143,.45),transparent 60%),
+             radial-gradient(ellipse 60% 50% at 0% 90%,rgba(224,122,95,.14),transparent 60%),var(--bege)}
+.hero .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.hero .selo{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:clamp(20px,2.6vw,26px);color:var(--azul);margin-bottom:18px}
+.hero h1{font-size:clamp(44px,7.4vw,82px);font-weight:800}
+.hero .lead{margin:24px 0 34px;max-width:560px}
+.hero .cta-linha{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+.hero .mini{display:flex;gap:18px;flex-wrap:wrap;margin-top:34px;font-size:15px;font-weight:700;color:var(--azul)}
+.hero .mini span{display:inline-flex;align-items:center;gap:8px}
+.hero .mini i{width:8px;height:8px;border-radius:50%;background:var(--terra);display:inline-block}
+
+/* Capa do produto (mockup feito em CSS) */
+.capa-box{position:relative;display:grid;place-items:center;perspective:1200px}
+.capa{position:relative;width:min(340px,78vw);aspect-ratio:3/4;border-radius:10px 18px 18px 10px;
+  background:radial-gradient(ellipse at 50% 30%,#4A6A93,var(--azul) 55%,var(--azul-mais));color:var(--bege);
+  box-shadow:var(--sombra),-14px 0 0 -4px var(--azul-mais),-18px 4px 30px -8px rgba(0,0,0,.25);
+  transform:rotateY(-14deg) rotateX(4deg);transition:transform .6s;overflow:hidden;padding:34px 30px;display:flex;flex-direction:column;justify-content:space-between}
+.capa:hover{transform:rotateY(-4deg) rotateX(2deg)}
+.capa .c-top{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:800;color:var(--mostarda)}
+.capa .c-tit{font-family:'Playfair Display',serif;font-weight:800;font-size:46px;line-height:1}
+.capa .c-tit small{display:block;font-size:24px;font-weight:600;font-style:italic;margin-top:8px}
+.capa .c-sub{font-size:15px;opacity:.85}
+.capa .c-aut{font-size:13px;font-weight:700;letter-spacing:.08em;opacity:.8}
+.capa svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.capa-tag{position:absolute;right:-6px;bottom:8%;background:var(--papel);color:var(--texto);border-radius:16px;padding:12px 16px;box-shadow:var(--sombra);font-size:14px;font-weight:800;line-height:1.3}
+.capa-tag b{color:var(--terra);font-size:20px;display:block}
+
+/* ===== Faixa que corre ===== */
+.faixa{background:var(--azul);color:var(--bege);overflow:hidden;padding:16px 0;border-block:1px solid rgba(255,255,255,.08)}
+.faixa .trilho{display:flex;gap:42px;width:max-content;animation:corre 38s linear infinite;font-family:'Playfair Display',serif;font-style:italic;font-size:20px}
+.faixa .trilho span{white-space:nowrap;display:inline-flex;align-items:center;gap:42px}
+.faixa .trilho span::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--mostarda)}
+@keyframes corre{to{transform:translateX(-50%)}}
+
+/* ===== Divisor: o fio com ponto de luz ===== */
+.divisor{height:2px;width:min(520px,70%);margin:0 auto;background:linear-gradient(90deg,transparent,var(--terra),transparent);position:relative;opacity:.7}
+.divisor::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--terra);box-shadow:0 0 0 6px rgba(224,122,95,.18)}
+
+/* ===== Dor ===== */
+.dor{background:radial-gradient(ellipse 60% 60% at 10% 20%,rgba(242,204,143,.30),transparent 60%),var(--papel)}
+.dor .livros{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:40px 0 46px}
+.dor .livro{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(20px,3vw,28px);padding:14px 24px;border-radius:14px;background:var(--bege);border:1px solid rgba(61,90,128,.14);color:var(--azul);position:relative;transition:all .5s}
+.dor .livro.parou{color:#9A9CA8;text-decoration:line-through;text-decoration-color:var(--terra);text-decoration-thickness:3px;background:#F3EEE4}
+.dor p.grande{font-size:clamp(20px,2.6vw,25px);max-width:720px;margin:0 auto 18px}
+.dor .virada{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:clamp(28px,4.4vw,44px);color:var(--azul);margin-top:34px;line-height:1.25}
+.dor .virada b{font-style:normal;color:var(--terra);font-weight:800}
+
+/* ===== Motivo real (azul) ===== */
+.motivo{background:radial-gradient(ellipse 70% 60% at 85% 10%,rgba(242,204,143,.16),transparent 55%),
+                   radial-gradient(ellipse 60% 60% at 0% 100%,rgba(224,122,95,.16),transparent 60%),var(--azul);color:var(--bege)}
+.motivo .onda{position:absolute;left:0;right:0;top:-1px;width:100%;height:60px;color:var(--papel)}
+.motivo .kicker{color:var(--mostarda)}
+.motivo .grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.motivo p{font-size:20px;opacity:.92}
+.citacao{font-family:'Playfair Display',serif;font-style:italic;font-weight:500;font-size:clamp(26px,3.6vw,38px);line-height:1.3;margin:26px 0 10px;padding-left:24px;border-left:4px solid var(--mostarda)}
+.ref{font-family:'Playfair Display',serif;font-style:italic;color:var(--mostarda);font-size:18px}
+.motivo .forte{font-size:clamp(22px,2.8vw,28px);font-weight:800;opacity:1;margin-top:26px}
+.motivo .forte b{color:var(--mostarda)}
+/* Diagrama vivo: Gênesis — fio — Apocalipse */
+.diagrama{position:relative;width:100%;aspect-ratio:1/1;max-width:460px;margin-inline:auto}
+.diagrama svg{width:100%;height:100%;overflow:visible}
+.diagrama .rotulo{font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;fill:var(--bege)}
+.diagrama .centro{font-family:'Playfair Display',serif;font-weight:800;fill:var(--azul-mais)}
+@keyframes gira{to{transform:rotate(360deg)}}
+.anel{transform-origin:230px 230px;animation:gira 60s linear infinite}
+.anel2{transform-origin:230px 230px;animation:gira 90s linear infinite reverse}
+@keyframes pulsa{0%,100%{r:9}50%{r:12}}
+.no{animation:pulsa 2.6s ease-in-out infinite}
+
+/* ===== O que você recebe ===== */
+.recebe{background:radial-gradient(ellipse 60% 50% at 90% 80%,rgba(242,204,143,.35),transparent 60%),var(--bege)}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:54px}
+.card{background:var(--papel);border-radius:var(--raio);padding:34px 28px;border:1.5px solid rgba(61,90,128,.12);box-shadow:0 10px 30px -22px rgba(43,45,66,.5);transition:transform .35s,border-color .35s,box-shadow .35s;position:relative}
+.card:hover,.card.ativo{transform:translateY(-6px);border-color:var(--c,var(--terra));box-shadow:0 22px 44px -24px rgba(43,45,66,.55)}
+.icone{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;margin-bottom:22px;background:var(--azul);position:relative;color:var(--c,var(--terra))}
+.icone::before{content:"";position:absolute;inset:-10px;border-radius:50%;background:radial-gradient(circle,var(--glow,rgba(224,122,95,.30)),transparent 70%);z-index:-1}
+.icone svg{width:40px;height:40px}
+.card h3{font-size:26px;font-weight:700;margin-bottom:10px}
+.card p{margin:0;color:var(--suave);font-size:17px}
+.card .tag{position:absolute;top:18px;right:18px;font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--oliva);background:rgba(106,153,78,.12);padding:5px 10px;border-radius:999px}
+
+/* ===== Trilha ===== */
+.trilha{background:var(--papel)}
+.trilha .lista{position:relative;margin-top:60px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.etapa{position:relative;background:var(--bege);border-radius:18px;padding:24px 22px 22px 22px;border:1.5px solid rgba(61,90,128,.10);transition:border-color .35s,transform .35s,background .35s}
+.etapa:hover,.etapa.ativo{border-color:var(--terra);transform:translateY(-4px);background:#FFF9EF}
+.etapa .n{font-family:'Playfair Display',serif;font-weight:800;font-size:40px;line-height:1;color:var(--terra);display:block;margin-bottom:10px}
+.etapa h3{font-family:'Nunito',sans-serif;font-size:19px;font-weight:800;line-height:1.35}
+.etapa h3 small{display:block;font-weight:600;color:var(--suave);font-size:16px;margin-top:4px}
+.etapa.fim{background:var(--azul);color:var(--bege);border-color:var(--azul)}
+.etapa.fim .n{color:var(--mostarda)}
+.etapa.fim h3 small{color:rgba(250,243,230,.8)}
+.trilha .fio-svg{position:absolute;inset:-30px 0;width:100%;height:calc(100% + 60px);pointer-events:none;z-index:0}
+.trilha .etapa{z-index:1}
+
+/* ===== Para quem é ===== */
+.paraquem{background:radial-gradient(ellipse 60% 50% at 0% 0%,rgba(224,122,95,.13),transparent 60%),var(--bege)}
+.duas{display:grid;grid-template-columns:1.25fr 1fr;gap:24px;margin-top:50px}
+.caixa{border-radius:var(--raio);padding:34px 30px;background:var(--papel);border:1.5px solid rgba(106,153,78,.35)}
+.caixa.nao{border-color:rgba(224,122,95,.35);background:#FBF1EA}
+.caixa h3{font-size:28px;margin-bottom:20px}
+.check{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.check li{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:14px;background:var(--bege);cursor:pointer;transition:background .25s;font-weight:700;user-select:none}
+.check li .bx{flex:0 0 26px;height:26px;border-radius:8px;border:2px solid var(--oliva);display:grid;place-items:center;margin-top:1px;transition:all .25s}
+.check li.on{background:rgba(106,153,78,.14)}
+.check li.on .bx{background:var(--oliva)}
+.check li.on .bx::after{content:"";width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.contador{margin-top:18px;font-weight:800;color:var(--oliva);min-height:28px}
+.nao ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.nao li{display:flex;gap:14px;font-weight:700;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.55)}
+.nao li::before{content:"✕";color:var(--terra);font-weight:900}
+
+/* ===== Quem ensina ===== */
+.quem{background:var(--papel)}
+.quem .grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:center}
+.foto{aspect-ratio:4/5;border-radius:28px;background:linear-gradient(160deg,var(--bege-2),#E9D9BC);display:grid;place-items:center;text-align:center;color:var(--suave);font-weight:800;border:2px dashed rgba(61,90,128,.25);position:relative;overflow:hidden}
+.foto::after{content:"";position:absolute;inset:auto -20% -30% -20%;height:60%;background:radial-gradient(ellipse,rgba(224,122,95,.25),transparent 70%)}
+.foto.con-foto{border:0;background:#111;box-shadow:0 18px 40px rgba(36,57,82,.25)}
+.foto.con-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.foto.con-foto::after{z-index:1;background:radial-gradient(ellipse,rgba(224,122,95,.18),transparent 70%)}
+.quem p{font-size:20px}
+.quem .assin{font-family:'Playfair Display',serif;font-style:italic;font-size:24px;color:var(--azul);margin-top:20px}
+
+/* ===== Oferta (azul) ===== */
+.oferta{background:radial-gradient(ellipse 60% 60% at 50% 0%,rgba(242,204,143,.20),transparent 60%),
+                    radial-gradient(ellipse 60% 60% at 100% 100%,rgba(224,122,95,.18),transparent 60%),var(--azul-esc);color:var(--bege)}
+.oferta .onda{position:absolute;left:0;right:0;top:-1px;width:100%;height:60px;color:var(--papel)}
+.oferta .kicker{color:var(--mostarda)}
+.caixa-oferta{max-width:640px;margin:46px auto 0;background:rgba(250,243,230,.06);border:1.5px solid rgba(242,204,143,.35);border-radius:28px;padding:38px 34px;
+  backdrop-filter:blur(6px);box-shadow:0 30px 70px -30px rgba(0,0,0,.5)}
+.itens{list-style:none;padding:0;margin:0 0 30px;display:grid;gap:14px;text-align:left}
+.itens li{display:flex;gap:14px;align-items:flex-start;font-size:18px}
+.itens li::before{content:"";flex:0 0 22px;height:22px;border-radius:50%;margin-top:3px;background:var(--mostarda) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%232E4664' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.preco-grande{font-family:'Nunito',sans-serif;font-weight:900;font-size:clamp(58px,10vw,84px);line-height:1;color:#fff;white-space:nowrap}
+.preco-grande small{font-size:.38em;font-weight:800;vertical-align:.95em;margin-right:6px;color:var(--mostarda)}
+.parcela{opacity:.8;margin:8px 0 28px}
+.oferta .btn{width:100%;font-size:20px;padding:20px}
+.seguro{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:16px;font-size:14px;opacity:.8}
+
+/* ===== Garantia ===== */
+.garantia{background:var(--bege)}
+.garantia .grid{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center;max-width:860px;margin-inline:auto}
+.anel-g{width:220px;height:220px;position:relative}
+.anel-g svg{width:100%;height:100%;transform:rotate(-90deg)}
+.anel-g .num{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-family:'Playfair Display',serif;font-weight:800;font-size:72px;color:var(--azul);line-height:.9}
+.anel-g .num small{display:block;font-family:'Nunito',sans-serif;font-size:15px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--terra)}
+.garantia p{font-size:22px}
+
+/* ===== Perguntas ===== */
+.faq{background:var(--papel)}
+.faq .lista{max-width:780px;margin:46px auto 0;display:grid;gap:14px}
+details{background:var(--bege);border-radius:18px;border:1.5px solid rgba(61,90,128,.10);transition:border-color .3s}
+details[open]{border-color:var(--terra)}
+summary{list-style:none;cursor:pointer;padding:22px 26px;font-weight:800;font-size:19px;display:flex;justify-content:space-between;gap:16px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:28px;color:var(--terra);font-weight:700;transition:transform .3s;line-height:1}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0;padding:0 26px 24px;color:var(--suave)}
+
+/* ===== Fechamento ===== */
+.fecha{background:radial-gradient(ellipse 70% 70% at 50% 120%,rgba(224,122,95,.25),transparent 60%),var(--bege);text-align:center}
+.fecha h2{max-width:820px;margin:0 auto 34px}
+footer{background:var(--azul-mais);color:rgba(250,243,230,.75);padding:40px 0 110px;text-align:center;font-size:15px}
+footer .m{font-family:'Playfair Display',serif;font-size:22px;color:var(--bege);margin-bottom:6px}
+
+/* ===== Revelar ao rolar ===== */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.rv.vis{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.faixa .trilho,.anel,.anel2,.no{animation:none}}
+
+/* ===== Celular ===== */
+@media (max-width:860px){
+  .hero .grid,.motivo .grid,.quem .grid,.duas,.garantia .grid{grid-template-columns:1fr}
+  .hero{text-align:center}
+  .hero .lead{margin-inline:auto}
+  .hero .cta-linha,.hero .mini{justify-content:center}
+  .capa-box{margin-top:16px}
+  .capa{width:min(230px,60vw);padding:22px 18px;transform:rotateY(-10deg) rotateX(3deg)}
+  .capa .c-top{font-size:10px}
+  .capa .c-tit{font-size:32px}.capa .c-tit small{font-size:17px}
+  .capa .c-sub{font-size:12px}.capa .c-aut{font-size:10px}
+  .capa-tag{right:2%;bottom:-4%;padding:9px 12px;font-size:12px}.capa-tag b{font-size:16px}
+  .hero{min-height:auto}
+  .hero .mini{margin-top:22px;gap:12px;font-size:14px}
+  .cards3{grid-template-columns:1fr}
+  .trilha .lista{grid-template-columns:1fr 1fr}
+  .motivo .diagrama{max-width:340px}
+  .quem .grid{gap:30px}.foto{max-width:320px;margin-inline:auto;width:100%}
+  .garantia .grid{text-align:center;gap:26px}.anel-g{margin-inline:auto}
+  h2{text-align:center}.kicker{display:block;text-align:center}
+  .motivo .txt,.quem .txt{text-align:center}
+  .citacao{text-align:left}
+}
+@media (max-width:520px){
+  body{font-size:17px}
+  .trilha .lista{grid-template-columns:1fr}
+  .hero{padding-top:84px}
+  .btn{padding:17px 26px;font-size:17px}
+  .caixa,.caixa-oferta{padding:28px 20px}
+  .hero .btn{white-space:normal}
+}
+/* ===== Antes / Después (só na versão em espanhol) ===== */
+.cambia{background:var(--papel)}
+.ad{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:50px}
+.ad>*{min-width:0}
+.ad .col{border-radius:var(--raio);padding:34px 30px}
+.ad .antes{background:#F3EEE4;border:1.5px solid rgba(92,95,115,.18)}
+.ad .despues{background:var(--azul);color:var(--bege);box-shadow:var(--sombra)}
+.ad h3{font-size:26px;margin-bottom:18px}
+.ad .despues h3{color:var(--mostarda)}
+.ad ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.ad li{display:flex;gap:14px;align-items:flex-start;font-weight:700}
+.ad .antes li{color:var(--suave)}
+.ad .antes li::before{content:"✕";color:#9A9CA8;font-weight:900}
+.ad .despues li::before{content:"";flex:0 0 22px;height:22px;border-radius:50%;margin-top:3px;background:var(--mostarda) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%232E4664' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.valor{font-size:17px;opacity:.85;margin:0 0 22px;font-style:italic}
+.moneda{font-size:15px;opacity:.75;margin:-20px 0 26px}
+@media (max-width:860px){.ad{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- Topo de vidro -->
+<header class="topo" id="topo">
+  <div class="wrap">
+    <div class="marca">66 Libros, <span>Una Historia</span></div>
+    <a class="btn" href="#oferta">Quiero ver el hilo</a>
+  </div>
+  <div class="progresso" id="progresso"></div>
+</header>
+
+<!-- 1 · Apertura -->
+<section class="hero">
+  <div class="wrap grid">
+    <div>
+      <div class="selo rv">66 libros. Una sola historia.</div>
+      <h1 class="rv">¿Empezaste a leer la Biblia… <em class="fio">y lo dejaste?</em></h1>
+      <p class="lead rv">Descubre el hilo que une Génesis con Apocalipsis y lee la Biblia sin perderte, sin memorizar planes de lectura y sin tener que estudiar en un seminario.</p>
+      <div class="cta-linha rv">
+        <a class="btn" href="#oferta">Quiero ver el hilo <span class="preco">US$&nbsp;9,90</span></a>
+      </div>
+      <div class="mini rv">
+        <span><i></i>9 clases en video</span>
+        <span><i></i>E-book en PDF</span>
+        <span><i></i>Mapa + plan de lectura</span>
+      </div>
+    </div>
+    <div class="capa-box rv">
+      <div class="capa">
+        <svg viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M-10 330 C 60 280, 120 360, 180 300 S 280 250, 320 280" fill="none" stroke="#E07A5F" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <div class="c-top">La Biblia conectada con un hilo</div>
+        <div>
+          <div class="c-tit">66 Libros<small>Una Historia</small></div>
+        </div>
+        <div>
+          <div class="c-sub">De Génesis a Apocalipsis</div>
+          <div class="c-aut">PASTOR FERNANDO BATISTA</div>
+        </div>
+      </div>
+      <div class="capa-tag"><b>9 clases</b>+ e-book</div>
+    </div>
+  </div>
+</section>
+
+<!-- Faixa que corre -->
+<div class="faixa" aria-hidden="true">
+  <div class="trilho">
+    <span>Génesis</span><span>Éxodo</span><span>Levítico</span><span>Números</span><span>Isaías</span><span>Mateo</span><span>Hechos</span><span>Romanos</span><span>Apocalipsis</span><span>Una sola historia</span>
+    <span>Génesis</span><span>Éxodo</span><span>Levítico</span><span>Números</span><span>Isaías</span><span>Mateo</span><span>Hechos</span><span>Romanos</span><span>Apocalipsis</span><span>Una sola historia</span>
+  </div>
+</div>
+
+<!-- Video de la página (animado, voz del pastor) -->
+<section class="video-pag" style="padding:40px 20px 8px">
+  <div style="max-width:880px;margin:0 auto;text-align:center">
+    <p style="font-weight:800;color:#E07A5F;letter-spacing:.08em;text-transform:uppercase;font-size:14px;margin:0 0 12px">Mira en 2 minutos de qué se trata</p>
+    <video controls playsinline preload="metadata" poster="video-es-capa.jpg" style="width:100%;border-radius:18px;box-shadow:0 12px 34px rgba(43,45,66,.16);background:#FAF3E6;display:block">
+      <source src="video-es.mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
+
+<!-- 2 · El dolor -->
+<section class="dor center">
+  <div class="wrap">
+    <div class="livros" id="livros">
+      <span class="livro">Levítico</span>
+      <span class="livro">Números</span>
+      <span class="livro">Los profetas</span>
+    </div>
+    <p class="grande rv">Tal vez fue en Levítico. Tal vez en Números. Tal vez en algún profeta que no entendías por qué estaba ahí.</p>
+    <p class="grande rv">Leíste, se te olvidó, te sentiste culpable y lo dejaste. Y cada enero te prometiste empezar otra vez.</p>
+    <p class="virada rv">Si eso te pasó: <b>no fue tu culpa.</b></p>
+  </div>
+</section>
+
+<!-- 3 · El motivo real -->
+<section class="motivo">
+  <svg class="onda" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H1440 V18 C1080 62 720 0 360 30 C200 44 80 34 0 22 Z" fill="currentColor"/></svg>
+  <div class="wrap grid">
+    <div class="txt">
+      <span class="kicker rv">El motivo real</span>
+      <p class="rv" style="margin-top:18px">En Hechos 8, un hombre leía al profeta Isaías con interés y sinceridad. Cuando le preguntaron si entendía lo que leía, respondió:</p>
+      <blockquote class="citacao rv">"¿Y cómo podré, si alguno no me enseñare?"</blockquote>
+      <div class="ref rv">Hechos 8:31 (RVR1960)</div>
+      <p class="forte rv">El problema no eran las ganas. <b>Le faltaba alguien que le mostrara la conexión.</b></p>
+      <p class="rv">La Biblia no es un estante de libros sueltos. Son 66 libros que cuentan <b>una sola historia</b>. Quien ve ese hilo, ya no se pierde.</p>
+    </div>
+    <div class="diagrama rv" aria-hidden="true">
+      <svg viewBox="0 0 460 460">
+        <defs>
+          <radialGradient id="gc" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#F2CC8F" stop-opacity=".55"/><stop offset="1" stop-color="#F2CC8F" stop-opacity="0"/></radialGradient>
+        </defs>
+        <circle cx="230" cy="230" r="200" fill="url(#gc)" opacity=".35"/>
+        <g class="anel"><circle cx="230" cy="230" r="170" fill="none" stroke="#F2CC8F" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="3 10"/></g>
+        <g class="anel2"><circle cx="230" cy="230" r="128" fill="none" stroke="#FAF3E6" stroke-opacity=".18" stroke-width="1.5" stroke-dasharray="1 8"/></g>
+        <path id="fioPath" d="M230 60 C330 70 400 140 400 230 C400 320 330 400 230 400 C130 400 60 320 60 230 C60 150 120 88 200 70" fill="none" stroke="#E07A5F" stroke-width="3.5" stroke-linecap="round"/>
+        <circle r="6" fill="#FAF3E6"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#fioPath"/></animateMotion></circle>
+        <circle cx="230" cy="230" r="78" fill="#F2CC8F"/>
+        <text class="centro" x="230" y="222" text-anchor="middle" font-size="38">66</text>
+        <text class="centro" x="230" y="252" text-anchor="middle" font-size="15" font-style="italic">una historia</text>
+        <g>
+          <circle class="no" cx="230" cy="60" r="9" fill="#F2CC8F"/><text class="rotulo" x="230" y="36" text-anchor="middle">Creación</text>
+          <circle class="no" cx="380" cy="148" r="9" fill="#F2CC8F" style="animation-delay:.4s"/><text class="rotulo" x="396" y="128" text-anchor="start">Promesa</text>
+          <circle class="no" cx="398" cy="270" r="9" fill="#F2CC8F" style="animation-delay:.8s"/><text class="rotulo" x="414" y="276" text-anchor="start">Reino</text>
+          <circle class="no" cx="230" cy="400" r="9" fill="#F2CC8F" style="animation-delay:1.2s"/><text class="rotulo" x="230" y="434" text-anchor="middle">Cristo</text>
+          <circle class="no" cx="74" cy="290" r="9" fill="#F2CC8F" style="animation-delay:1.6s"/><text class="rotulo" x="58" y="296" text-anchor="end">Iglesia</text>
+          <circle class="no" cx="92" cy="140" r="9" fill="#F2CC8F" style="animation-delay:2s"/><text class="rotulo" x="76" y="124" text-anchor="end">Apocalipsis</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- 3b · Lo que cambia -->
+<section class="cambia">
+  <div class="wrap">
+    <div class="center"><span class="kicker rv">Lo que cambia</span>
+    <h2 class="rv" style="margin-top:14px">Cuando ves el <em class="fio">hilo</em>, todo encaja</h2></div>
+    <div class="ad">
+      <div class="col antes rv">
+        <h3>Antes</h3>
+        <ul>
+          <li>Abres la Biblia y no sabes por dónde empezar.</li>
+          <li>Cada libro parece un mundo aparte.</li>
+          <li>Lees un capítulo y a la semana ya se te olvidó.</li>
+          <li>Sientes culpa cada vez que ves tu Biblia cerrada.</li>
+        </ul>
+      </div>
+      <div class="col despues rv">
+        <h3>Después</h3>
+        <ul>
+          <li>Sabes en qué parte de la historia estás, abras donde abras.</li>
+          <li>Ves cómo Génesis, los profetas y los evangelios hablan de lo mismo.</li>
+          <li>Recuerdas lo que lees, porque cada parte tiene su lugar.</li>
+          <li>Abres tu Biblia con ganas, no por obligación.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · Lo que recibes -->
+<section class="recebe">
+  <div class="wrap">
+    <div class="center"><h2 class="rv">Lo que <em class="fio">recibes</em></h2></div>
+    <div class="cards3">
+      <article class="card rv" style="--c:#E07A5F;--glow:rgba(224,122,95,.35)">
+        <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg></div>
+        <h3>9 clases en video</h3>
+        <p>Cortas (de 8 a 12 minutos), animadas y en español, para ver una por día.</p>
+      </article>
+      <article class="card rv" style="--c:#F2CC8F;--glow:rgba(242,204,143,.45)">
+        <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg></div>
+        <h3>El e-book "66 Libros, Una Historia"</h3>
+        <p>Los 9 capítulos en PDF, para leer con calma, subrayar, repasar y consultar cada vez que abras tu Biblia.</p>
+      </article>
+      <article class="card rv" style="--c:#6A994E;--glow:rgba(106,153,78,.35)">
+        <span class="tag">Bono</span>
+        <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg></div>
+        <h3>Mapa + plan de lectura</h3>
+        <p>El mapa de toda la historia en una sola página y el plan de lectura "por el hilo".</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="divisor" aria-hidden="true"></div>
+
+<!-- 5 · El camino -->
+<section class="trilha">
+  <div class="wrap">
+    <div class="center"><span class="kicker rv">El camino</span>
+    <h2 class="rv" style="margin-top:14px">Las 9 <em class="fio">clases</em></h2></div>
+    <div class="lista" id="trilha">
+      <div class="etapa rv"><span class="n">1</span><h3>¿Por qué dejaste de leer la Biblia? <small>(y no fue tu culpa)</small></h3></div>
+      <div class="etapa rv"><span class="n">2</span><h3>La Creación <small>el comienzo de la historia</small></h3></div>
+      <div class="etapa rv"><span class="n">3</span><h3>La Caída <small>el problema que toda la Biblia resuelve</small></h3></div>
+      <div class="etapa rv"><span class="n">4</span><h3>La Promesa <small>Abraham y la familia escogida</small></h3></div>
+      <div class="etapa rv"><span class="n">5</span><h3>Liberación y pacto <small>el Éxodo y la Ley</small></h3></div>
+      <div class="etapa rv"><span class="n">6</span><h3>Reino, exilio y profetas</h3></div>
+      <div class="etapa rv"><span class="n">7</span><h3>Cristo <small>donde todo se encuentra</small></h3></div>
+      <div class="etapa rv"><span class="n">8</span><h3>La Iglesia <small>la historia continúa</small></h3></div>
+      <div class="etapa fim rv"><span class="n">9</span><h3>Apocalipsis <small>el final que responde al comienzo</small></h3></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · Para quién es -->
+<section class="paraquem">
+  <div class="wrap">
+    <div class="center"><span class="kicker rv">Para quién es</span></div>
+    <div class="duas">
+      <div class="caixa rv">
+        <h3>Es para ti si…</h3>
+        <ul class="check" id="check">
+          <li><span class="bx"></span>empezaste a leer la Biblia y lo dejaste</li>
+          <li><span class="bx"></span>eres nuevo en la fe y no sabes por dónde empezar</li>
+          <li><span class="bx"></span>lees y al poco tiempo se te olvida</li>
+          <li><span class="bx"></span>crees que la teología es "cosa de doctores"</li>
+        </ul>
+        <div class="contador" id="contador" aria-live="polite"></div>
+      </div>
+      <div class="caixa nao rv">
+        <h3>No es para ti si…</h3>
+        <ul>
+          <li>buscas promesas de prosperidad o de sanidad</li>
+          <li>solo quieres un bosquejo listo para copiar</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · Quién enseña -->
+<section class="quem">
+  <div class="wrap grid">
+    <div class="foto rv con-foto"><img src="pastor-fernando.webp" alt="Pastor Fernando Batista" width="1440" height="1440" loading="lazy"></div>
+    <div class="txt">
+      <span class="kicker rv">Quién enseña</span>
+      <p class="rv" style="margin-top:18px">Soy el pastor Fernando Batista. Yo no era cristiano. Conocí a Jesús, recibí un llamado y me preparé en teología con una misión: mostrar el Evangelio de forma sencilla, sin perder la profundidad.</p>
+      <div class="assin rv">Teología sin complicaciones. La Biblia en su contexto.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · Oferta -->
+<section class="oferta center" id="oferta">
+  <svg class="onda" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H1440 V24 C1180 50 940 6 700 28 C460 50 220 14 0 30 Z" fill="currentColor"/></svg>
+  <div class="wrap">
+    <span class="kicker rv">Oferta</span>
+    <div class="caixa-oferta rv">
+      <ul class="itens">
+        <li>9 clases en video, en español</li>
+        <li>E-book "66 Libros, Una Historia" (PDF)</li>
+        <li>Mapa de toda la historia en una página</li>
+        <li>Plan de lectura "por el hilo"</li>
+      </ul>
+      <p style="margin:0 0 6px;opacity:.85">Todo esto en un solo pago de</p>
+      <div class="preco-grande"><small>US$</small>9,90</div>
+      <p class="parcela">Pago único. Sin mensualidades. Acceso inmediato.</p>
+      <p class="moneda">Se cobra en tu moneda local (en México, cerca de MX$&nbsp;244 con IVA incluido).</p>
+      <p class="valor">Menos de lo que cuesta una comida fuera, por algo que vas a usar cada vez que abras tu Biblia.</p>
+      <a class="btn" href="https://pay.hotmart.com/R109101417R?checkoutMode=10" data-checkout>Sí, quiero empezar hoy</a>
+      <div class="seguro"><span>✓ Garantía de 7 días</span><span>✓ Pago seguro</span><span>✓ Tarjeta, OXXO o Mercado Pago</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · Garantía -->
+<section class="garantia">
+  <div class="wrap grid">
+    <div class="anel-g rv" aria-hidden="true">
+      <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#F3E8D3" stroke-width="9"/><circle id="anelG" cx="60" cy="60" r="52" fill="none" stroke="#E07A5F" stroke-width="9" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition:stroke-dashoffset 1.8s ease"/></svg>
+      <div class="num"><div>7<small>días</small></div></div>
+    </div>
+    <div>
+      <h2 class="rv" style="margin:0 0 16px;text-align:inherit">Garantía</h2>
+      <p class="rv">Tienes 7 días. Si no es para ti, te devolvemos el 100% de tu dinero, sin preguntas. El riesgo es todo nuestro.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · Preguntas -->
+<section class="faq">
+  <div class="wrap">
+    <div class="center"><span class="kicker rv">Preguntas</span></div>
+    <div class="lista">
+      <details class="rv"><summary>No tengo tiempo.</summary><p>Las clases son cortas: con una por día es suficiente.</p></details>
+      <details class="rv"><summary>Ya intenté planes de lectura.</summary><p>Este no es un plan de cantidad; es el mapa que le da sentido a cualquier plan.</p></details>
+      <details class="rv"><summary>Soy nuevo en la fe.</summary><p>Es exactamente el punto de partida.</p></details>
+      <details class="rv"><summary>¿Tengo que pagar cada mes?</summary><p>No. Es un pago único de US$ 9,90.</p></details>
+      <details class="rv"><summary>¿Cómo recibo el acceso?</summary><p>Apenas se confirme el pago, recibes un correo de Hotmart con tu acceso. Entras al área de miembros desde la computadora o desde la app de Hotmart en tu celular, y ves las clases, el e-book y el bono cuantas veces quieras.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · Cierre -->
+<section class="fecha">
+  <div class="wrap">
+    <p class="lead rv" style="margin:0 0 14px">La Biblia nunca fue un montón de pedazos.</p>
+    <h2 class="rv">Es hora de que veas el <em class="fio">hilo</em>.</h2>
+    <a class="btn rv" href="#oferta">Quiero ver el hilo</a>
+  </div>
+</section>
+
+<footer>
+  <div class="m">Pastor Fernando · Teología</div>
+  <div>Teología sin complicaciones. La Biblia en su contexto. · @fernandobatistapr</div>
+  <div style="margin-top:8px;font-size:13px">Citas bíblicas: Reina-Valera 1960.</div>
+</footer>
+
+<!-- Botão fixo (celular) -->
+<div class="fixo" id="fixo"><a class="btn" href="#oferta">Quiero ver el hilo <span class="preco">US$&nbsp;9,90</span></a></div>
+
+<script>
+(function(){
+  // Enlace de pago (Hotmart): pegar aquí cuando esté listo.
+  var CHECKOUT = 'https://pay.hotmart.com/R109101417R?checkoutMode=10';
+  document.querySelectorAll('[data-checkout]').forEach(function(a){
+    if (CHECKOUT) { a.href = CHECKOUT; }
+    else { a.href = '#oferta'; a.addEventListener('click', function(e){ e.preventDefault(); }); a.title = 'Enlace de pago aún no definido'; }
+  });
+
+  var topo = document.getElementById('topo'), prog = document.getElementById('progresso'), fixo = document.getElementById('fixo');
+  var oferta = document.getElementById('oferta');
+  function onScroll(){
+    var y = window.scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    prog.style.width = (h > 0 ? (y / h * 100) : 0) + '%';
+    topo.classList.toggle('on', y > innerHeight * 0.6);
+    var r = oferta.getBoundingClientRect();
+    var naOferta = r.top < innerHeight && r.bottom > 0;
+    fixo.classList.toggle('on', y > innerHeight * 0.8 && !naOferta);
+  }
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // Revelar ao rolar
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('vis'); io.unobserve(e.target); } });
+  }, {threshold:.15});
+  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+
+  // Livros "riscados" (onde a pessoa parou)
+  var livros = document.querySelectorAll('#livros .livro');
+  new IntersectionObserver(function(es, o){
+    if (es[0].isIntersecting){ livros.forEach(function(l,i){ setTimeout(function(){ l.classList.add('parou'); }, 500 + i*550); }); o.disconnect(); }
+  }, {threshold:.6}).observe(document.getElementById('livros'));
+
+  // Cards e etapas acendem quando passam pelo meio da tela (celular)
+  if (matchMedia('(hover: none)').matches){
+    var mid = new IntersectionObserver(function(es){
+      es.forEach(function(e){ e.target.classList.toggle('ativo', e.isIntersecting); });
+    }, {rootMargin:'-45% 0px -45% 0px'});
+    document.querySelectorAll('.card,.etapa').forEach(function(el){ mid.observe(el); });
+  }
+
+  // Checklist com contador
+  var lis = document.querySelectorAll('#check li'), cont = document.getElementById('contador');
+  lis.forEach(function(li){ li.addEventListener('click', function(){
+    li.classList.toggle('on');
+    var n = document.querySelectorAll('#check li.on').length;
+    cont.textContent = n === 0 ? '' : (n === 1 ? 'Marcaste 1 de 4. Este camino es para ti.' : 'Marcaste ' + n + ' de 4. Este camino es para ti.');
+  }); });
+
+  // Anel da garantia
+  var anel = document.getElementById('anelG');
+  new IntersectionObserver(function(es, o){
+    if (es[0].isIntersecting){ anel.style.strokeDashoffset = '0'; o.disconnect(); }
+  }, {threshold:.5}).observe(anel);
+})();
+</script>
+</body>
+</html>
