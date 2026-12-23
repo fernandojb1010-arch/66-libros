@@ -286,6 +286,13 @@ footer .m{font-family:'Playfair Display',serif;font-size:22px;color:var(--bege);
 .ad .despues li::before{content:"";flex:0 0 22px;height:22px;border-radius:50%;margin-top:3px;background:var(--mostarda) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%232E4664' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
 .valor{font-size:17px;opacity:.85;margin:0 0 22px;font-style:italic}
 .moneda{font-size:15px;opacity:.75;margin:-20px 0 26px}
+.moneda.local{font-size:20px;line-height:1.35;opacity:1;font-weight:800;color:var(--mostarda);margin:-14px 0 24px}
+.moneda.local small{display:block;font-size:14px;font-weight:600;color:#fff;opacity:.85;margin-top:4px}
+.metodos-caja{margin:18px 0 0;font-size:16px;font-weight:700;color:#fff}
+.metodos-caja .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
+.metodos-caja .chips span{background:#fff;color:#2B2D42;border-radius:999px;padding:6px 14px;font-size:15px;font-weight:800}
+.nota-local{font-size:16px;font-weight:700;color:var(--azul);margin:14px 0 0}
+.nota-local[hidden],.metodos-caja[hidden]{display:none}
 @media (max-width:860px){.ad{grid-template-columns:1fr}}
 </style>
 <meta name="facebook-domain-verification" content="g05v0iveth2h6sxt5gx251apb7g87k" />
@@ -322,6 +329,7 @@ fbq('track','PageView');
       <div class="cta-linha rv">
         <a class="btn" href="#oferta">Quiero ver el hilo <span class="preco">US$&nbsp;9,90</span></a>
       </div>
+      <p class="nota-local" id="notaLocal" hidden></p>
       <div class="mini rv">
         <span><i></i>9 clases en video</span>
         <span><i></i>E-book en PDF</span>
@@ -545,8 +553,9 @@ fbq('track','PageView');
       <div class="preco-grande"><small>US$</small>9,90</div>
       <p class="parcela">Pago único. Sin mensualidades. Acceso inmediato.</p>
       <p class="moneda" id="moneda">Se cobra en tu moneda local, al cambio del día.</p>
-      <p class="valor">Menos de lo que cuesta una comida fuera, por algo que vas a usar cada vez que abras tu Biblia.</p>
+      <p class="valor">Pagas una sola vez por algo que vas a usar cada vez que abras tu Biblia.</p>
       <a class="btn" href="https://pay.hotmart.com/R109101417R?checkoutMode=10" data-checkout>Sí, quiero empezar hoy</a>
+      <div class="metodos-caja" id="metodosCaja" hidden>Puedes pagar con<div class="chips" id="chips"></div></div>
       <div class="seguro"><span>✓ Garantía de 7 días</span><span>✓ Pago seguro</span><span id="metodos">✓ Tarjeta o el método de pago de tu país</span></div>
     </div>
   </div>
@@ -662,20 +671,27 @@ fbq('track','PageView');
 })();
 </script>
 <script>
-/* Moeda e meios de pagamento conforme o país (pelo fuso horário do aparelho).
-   Valores conferidos no checkout da Hotmart em 21/12/2026. */
+/* Preço local em destaque e meios de pagamento conforme o país (pelo fuso horário do aparelho).
+   Valores conferidos no checkout da Hotmart em 23/12/2026. Para testar: ?pais=co, ?pais=pe, ?pais=mx */
 (function(){
   var tz=''; try{ tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''; }catch(e){}
   var P={
-    MX:{m:'Se cobra en pesos mexicanos: cerca de MX$&nbsp;242 con IVA incluido.', p:'✓ Tarjeta, OXXO, Kueski o Mercado Pago'},
-    CO:{m:'Se cobra en pesos colombianos: cerca de COP&nbsp;35.980.', p:'✓ Tarjeta, Efecty, Nequi o PSE'},
-    PE:{m:'Se cobra en soles: cerca de S/&nbsp;37.', p:'✓ Tarjeta, Yape o PagoEfectivo'}
+    MX:{v:'$242 pesos mexicanos', n:'IVA incluido.', p:['Tarjeta','OXXO','Mercado Pago','Kueski']},
+    CO:{v:'$36.400 pesos colombianos', n:'', p:['Nequi','PSE','Efecty','Tarjeta']},
+    PE:{v:'37 soles', n:'', p:['Yape','PagoEfectivo','Tarjeta']}
   };
   var c = /^America\/(Mexico_City|Cancun|Merida|Monterrey|Matamoros|Chihuahua|Ciudad_Juarez|Ojinaga|Mazatlan|Bahia_Banderas|Hermosillo|Tijuana)$/.test(tz)?'MX'
         : tz==='America/Bogota'?'CO' : tz==='America/Lima'?'PE' : '';
+  var t=/[?&]pais=(mx|co|pe)\b/i.exec(location.search); if(t) c=t[1].toUpperCase();
   if(!P[c]) return;
-  document.getElementById('moneda').innerHTML=P[c].m;
-  document.getElementById('metodos').innerHTML=P[c].p;
+  var d=P[c], $=function(id){ return document.getElementById(id); };
+  $('moneda').className='moneda local';
+  $('moneda').innerHTML='Son unos '+d.v+'<small>'+(d.n?d.n+' ':'')+'Es lo que verás al pagar. Puede variar un poco con el cambio del día.</small>';
+  $('chips').innerHTML=d.p.map(function(x){ return '<span>'+x+'</span>'; }).join('');
+  $('metodosCaja').hidden=false;
+  $('metodos').style.display='none';
+  $('notaLocal').innerHTML='Unos '+d.v+'. Un solo pago.';
+  $('notaLocal').hidden=false;
 })();
 </script>
 </body>
