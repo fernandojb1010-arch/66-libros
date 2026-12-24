@@ -314,7 +314,7 @@ addEventListener('scroll',function(){
 
 /* ===== Mover ===== */
 var pausa=false;
-function avanza(){ if(i<P.length-1){i++; if(P[i].id)mide('trackCustom','QuizPaso',{paso:P.slice(0,i+1).filter(function(x){return x.id}).length}); pinta(true);} }
+function avanza(){ if(i<P.length-1){i++; if(P[i].id)mide('trackCustom','QuizPaso'+P.slice(0,i+1).filter(function(x){return x.id}).length); pinta(true);} }
 app.addEventListener('click',function(e){
   var o=e.target.closest('.op');
   if(o&&!pausa){ pausa=true; app.querySelectorAll('.op').forEach(function(x){x.classList.toggle('sel',x===o)}); R[P[i].id]=o.dataset.v; setTimeout(function(){pausa=false;avanza()},280); }
