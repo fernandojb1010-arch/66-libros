@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿En qué punto perdiste el hilo de la Biblia?</title>
+<meta name="description" content="8 preguntas, 2 minutos. Descubre qué te frena al leer la Biblia y por dónde conviene retomarla.">
+<meta name="theme-color" content="#FAF3E6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#3D5A80;--azul-mais:#243952;--terra:#E07A5F;--terra-esc:#B9543A;--mostarda:#F2CC8F;--oliva:#4F7A38;
+  --bege:#FAF3E6;--bege-2:#F3E8D3;--papel:#FFFBF3;--texto:#2B2D42;--suave:#5C5F73;--linha:rgba(61,90,128,.18)}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:var(--texto);background:var(--bege);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;line-height:1.16;margin:0;letter-spacing:-.01em;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+
+/* Barra de arriba: el hilo avanza con cada respuesta */
+.barra{position:sticky;top:0;z-index:20;background:var(--bege);padding:12px 16px 10px}
+.barra .in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.volver{width:40px;height:40px;border:0;background:none;border-radius:50%;cursor:pointer;display:grid;place-items:center;color:var(--azul)}
+.volver[hidden]{display:grid;visibility:hidden}
+.hilo{flex:1;height:4px;border-radius:4px;background:var(--bege-2);position:relative}
+.hilo i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--terra);border-radius:4px;transition:width .45s ease}
+.hilo i::after{content:"";position:absolute;right:-6px;top:-4px;width:12px;height:12px;border-radius:50%;background:var(--terra)}
+.cuenta{font-size:14px;font-weight:800;color:var(--suave);min-width:38px;text-align:right;font-variant-numeric:tabular-nums}
+
+main{max-width:560px;margin:0 auto;padding:4px 16px 56px}
+.paso{animation:entra .32s ease both}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.foto{width:100%;border-radius:18px;object-fit:cover;aspect-ratio:16/10;background:var(--bege-2)}
+.foto.baja{aspect-ratio:16/9}
+.paso h1{font-size:clamp(29px,8.2vw,40px);font-weight:800;margin:18px 0 8px}
+.paso h2{font-size:clamp(25px,6.8vw,33px);font-weight:700;margin:20px 0 6px}
+.sub{color:var(--suave);margin-bottom:4px}
+.preg{font-weight:800;font-size:20px;margin:18px 0 0;line-height:1.3}
+.ops{display:grid;gap:10px;margin-top:16px}
+.op{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;text-align:left;background:var(--papel);border:1.5px solid var(--linha);border-radius:14px;padding:13px 16px;font-weight:700;font-size:17px;line-height:1.3;cursor:pointer;transition:border-color .15s,background .15s}
+.op::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--azul);opacity:.55}
+@media(hover:hover){.op:hover{border-color:var(--terra)}}
+.op.sel{border-color:var(--terra);background:#FCEBDF}
+.op.sel::before{border:6px solid var(--terra);opacity:1}
+.priv{font-size:14px;color:var(--suave);margin-top:16px;text-align:center}
+
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;text-align:center;font-weight:900;font-size:18px;line-height:1.2;color:#fff;background:var(--terra-esc);border:0;border-radius:16px;padding:16px 20px;text-decoration:none;cursor:pointer;margin-top:24px;transition:background .15s}
+.btn:hover{background:#A3472F}
+.cita{font-family:'Playfair Display',serif;font-style:italic;font-weight:500;font-size:25px;line-height:1.35;margin:22px 0 4px;color:var(--azul)}
+.ref{font-size:15px;color:var(--suave);font-weight:700}
+.txt{margin-top:16px}
+.txt b,.fuerte{color:var(--terra-esc);font-weight:900}
+.versos{display:grid;gap:18px;margin-top:20px}
+.verso{background:var(--papel);border-radius:18px;overflow:hidden;border:1px solid var(--linha)}
+.verso img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.verso div{padding:16px 18px 18px}
+.verso .cita{font-size:21px;margin:0 0 4px}
+
+.carga{min-height:70vh;display:grid;align-content:center;gap:18px}
+.carga li{list-style:none;font-weight:800;opacity:.25;transition:opacity .3s;display:flex;gap:12px}
+.carga li::before{content:"✓";color:var(--oliva)}
+.carga li.on{opacity:1}
+.carga ul{padding:0;margin:0;display:grid;gap:12px}
+
+/* Resultado */
+.res section{padding-top:44px}
+.res h2{margin-top:0}
+.res .tit{font-size:clamp(31px,8.6vw,42px);font-weight:800;margin:20px 0 14px}
+.dijiste{list-style:none;padding:0;margin:16px 0 0;border-top:1px solid var(--linha)}
+.dijiste li{padding:13px 0;border-bottom:1px solid var(--linha);line-height:1.4}
+.mapa{list-style:none;margin:22px 0 0;padding:0;position:relative}
+.mapa::before{content:"";position:absolute;left:14px;top:16px;bottom:16px;width:3px;background:var(--terra);border-radius:3px}
+.mapa li{position:relative;padding:9px 0 9px 46px;font-weight:700;line-height:1.3}
+.mapa li::before{content:attr(data-n);position:absolute;left:0;top:5px;width:31px;height:31px;border-radius:50%;background:var(--papel);border:2px solid var(--terra);display:grid;place-items:center;font-size:14px;font-weight:900}
+.mapa li small{display:block;font-weight:600;color:var(--suave);font-size:15px}
+.mapa li.tu{background:#FCEBDF;border-radius:14px;padding:13px 14px 14px 46px;margin:6px 0}
+.mapa li.tu::before{background:var(--terra-esc);color:#fff;border-color:var(--terra-esc);top:10px}
+.mapa li.tu em{font-style:normal;display:block;color:var(--terra-esc);font-weight:900;font-size:15px}
+.recibe{display:grid;gap:22px;margin-top:20px}
+.recibe div{display:grid;grid-template-columns:108px 1fr;gap:16px;align-items:center}
+.recibe img{width:108px;height:92px;object-fit:cover;border-radius:12px}
+.recibe h3{font-size:20px;margin-bottom:3px}
+.recibe p{font-size:16px;line-height:1.4;color:var(--suave)}
+.pastor{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;margin-top:16px}
+.pastor img{width:96px;height:96px;border-radius:50%;object-fit:cover}
+.oferta{background:var(--azul-mais);color:var(--bege);border-radius:24px;padding:30px 20px 26px;margin-top:44px;text-align:center}
+.oferta h2{font-size:28px}
+.oferta ul{list-style:none;margin:18px auto 20px;padding:0;text-align:left;display:grid;gap:9px;max-width:380px}
+.oferta li{padding-left:28px;position:relative;line-height:1.35}
+.oferta li::before{content:"✓";position:absolute;left:0;color:var(--mostarda);font-weight:900}
+.precio{font-family:'Playfair Display',serif;font-weight:800;font-size:62px;line-height:1}
+.precio small{font-size:25px;margin-right:6px}
+.local{font-weight:800;color:var(--mostarda);margin-top:8px}
+.nota{font-size:15px;opacity:.88;margin-top:6px}
+.oferta .btn{background:var(--terra-esc);margin-top:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.chips span{border:1px solid rgba(250,243,230,.35);border-radius:8px;padding:4px 10px;font-size:14px;font-weight:700}
+.seg{font-size:15px;margin-top:16px;font-weight:700}
+details{border-bottom:1px solid var(--linha);padding:4px 0}
+summary{cursor:pointer;font-weight:800;padding:13px 0;line-height:1.35}
+details p{padding:0 0 15px;color:var(--suave)}
+footer{font-size:14px;color:var(--suave);text-align:center;padding:36px 0 20px}
+.fijo{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bege);border-top:1px solid var(--linha);transform:translateY(110%);visibility:hidden;transition:transform .3s,visibility .3s}
+.fijo.on{transform:none;visibility:visible}
+.fijo .btn{max-width:528px;margin:0 auto;min-height:54px;padding:12px 18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="barra"><div class="in">
+  <button class="volver" id="volver" aria-label="Volver a la pregunta anterior" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="hilo" role="progressbar" aria-label="Avance" aria-valuemin="0" aria-valuemax="8" id="prog"><i id="hilo"></i></div>
+  <div class="cuenta" id="cuenta"></div>
+</div></header>
+<main id="app"></main>
+<div class="fijo" id="fijo"><a class="btn" href="#oferta">Quiero recuperar el hilo</a></div>
+
+<script>
+/* ===== Ajustes ===== */
+var CHECKOUT='https://pay.hotmart.com/R109101417R?checkoutMode=10';
+var PIXEL='4696578080627249';
+/* El Pixel solo funciona en el sitio publicado, nunca en la vista previa.
+   Regla: se manda el número de paso, JAMÁS la respuesta (es un tema de fe, dato sensible).
+   autoConfig en false evita que Meta lea por su cuenta el texto de los botones. */
+var MEDIR=/\.github\.io$/.test(location.hostname);
+if(MEDIR){
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('set','autoConfig',false,PIXEL); fbq('init',PIXEL); fbq('track','PageView');
+}
+function mide(tipo,ev,datos){ if(MEDIR&&window.fbq) fbq(tipo,ev,datos||{}); }
+
+/* ===== Pantallas ===== */
+var P=[
+ {id:'donde',img:'cocina',alt:'Mujer cansada frente a su Biblia abierta, de noche',
+  h1:'¿En qué punto perdiste el hilo de la Biblia?',sub:'Responde 8 preguntas. Al final ves qué te está frenando y por dónde conviene retomar. Son 2 minutos.',
+  q:'¿Dónde se quedó tu última lectura?',
+  o:[['ley','En Levítico, Números o por ahí'],['profetas','En los profetas'],['azar','No sigo un orden: abro y leo'],['nada','Casi no he empezado']],priv:1},
+ {id:'veces',img:'cuaderno',alt:'Cuaderno con el propósito de leer la Biblia tachado tres años seguidos',pos:'50% 58%',
+  h:'¿Cuántas veces te prometiste leerla completa?',
+  o:[['una','Una vez'],['varias','Dos o tres veces'],['enero','Casi cada enero'],['nunca','Nunca me lo he propuesto']]},
+ {id:'freno',h:'Cuando te sientas a leer, ¿qué te pasa más?',sub:'Elige la que más se parezca a ti.',
+  o:[['hilo','Leo, pero no veo qué tiene que ver con lo demás'],['memoria','Lo entiendo, y a la semana ya se me olvidó'],['rumbo','No sé por dónde empezar'],['ritmo','Empiezo con ganas y la vida me gana']]},
+ {tipo:'puente'},
+ {id:'amen',img:'iglesia',alt:'Mujer en la iglesia con la Biblia abierta y mirada de duda',pos:'50% 18%',
+  h:'¿Has dicho «amén» sin haber entendido el versículo?',
+  o:[['mucho','Sí, más de lo que quisiera admitir'],['algo','Alguna vez'],['no','Casi nunca']]},
+ {id:'siente',img:'culpa',alt:'Mujer sentada junto a una Biblia cerrada sobre la mesa de noche',pos:'50% 40%',
+  h:'Ves tu Biblia cerrada en la mesa de noche. ¿Qué sientes?',
+  o:[['culpa','Culpa. Sé que debería abrirla'],['verguenza','Vergüenza, por los años que llevo en la fe'],['ganas','Ganas de volver, pero no sé cómo'],['costumbre','Ya me acostumbré, y eso me preocupa']]},
+ {id:'contar',h:'Tu hijo, o alguien que amas, te pregunta: «¿De qué trata la Biblia?»',sub:'¿Qué le dirías hoy?',
+  o:[['sueltas','Le contaría historias sueltas'],['otro','Le diría que le pregunte al pastor'],['tema','Cambiaría de tema'],['bien','Se la podría contar de principio a fin']]},
+ {id:'isaac',img:'monte',alt:'Un padre y su hijo suben un monte; el hijo lleva la leña',pos:'50% 40%',
+  h:'Isaac sube el monte cargando la leña y pregunta: «¿dónde está el cordero?»',sub:'Abraham le responde: «Dios se proveerá de cordero» (Génesis 22:7-8).',
+  q:'¿Qué animal apareció allá arriba?',
+  o:[['cordero','Un cordero'],['carnero','Un carnero'],['nose','No me acuerdo']]},
+ {tipo:'hilo'},
+ {id:'tiempo',h:'¿Cuánto tiempo real tienes para esto?',sub:'El de tu vida de verdad, no el del plan perfecto.',
+  o:[['poco','Unos 10 o 15 minutos al día'],['medio','Media hora al día'],['finde','Solo los fines de semana'],['nose','Hay días que nada']]},
+ {tipo:'carga'},{tipo:'resultado'}
+];
+var TOTAL=P.filter(function(p){return p.id}).length, R={}, i=0;
+try{ var g=JSON.parse(sessionStorage.getItem('quiz66')||'null'); if(g){R=g.R;i=g.i;} }catch(e){}
+function guarda(){ try{ sessionStorage.setItem('quiz66',JSON.stringify({R:R,i:i})); }catch(e){} }
+
+var app=document.getElementById('app'), volver=document.getElementById('volver'), fijo=document.getElementById('fijo'), obs=null;
+function foto(n,alt,pos,c){ return '<img class="foto '+(c||'')+'" src="img/'+n+'.webp" alt="'+(alt||'')+'" style="object-position:'+(pos||'50% 50%')+'">'; }
+
+/* ===== Textos según la respuesta ===== */
+var PUENTE={
+ hilo:['No te falta inteligencia. Te falta ver la conexión.','Lees cada página por separado, y son partes de la misma historia.'],
+ memoria:['No es mala memoria. Es que nada tiene su lugar.','Un capítulo suelto se va fácil. Cuando sabes en qué parte de la historia estás, tienes de dónde agarrarlo.'],
+ rumbo:['No estás tarde. Te falta un punto de partida.','La Biblia parece enorme cuando nadie te mostró por dónde va la historia.'],
+ ritmo:['No es flojera ni falta de fe. El plan pedía demasiado.','Tres o cuatro capítulos al día, sin saber para qué sirve cada uno, cansan a cualquiera.']
+};
+var RES={
+ hilo:['Lees bien. Lo que no ves es el hilo.','Te aprendiste escenas: el arca, David, la cruz. Pero nadie te mostró cómo una lleva a la otra. Por eso avanzas unas páginas, algo deja de tener sentido y la cierras.'],
+ memoria:['Entiendes lo que lees. No tienes dónde guardarlo.','Lees un capítulo, te habla y a los pocos días se borra, porque quedó suelto. Primero necesitas el mapa de la historia. Después, cada lectura encuentra su sitio.'],
+ rumbo:['Tienes ganas. Te falta el punto de partida.','Unos te dicen que empieces por Juan, otros por Génesis, otros por los Salmos. Sin ver la historia completa, cualquier comienzo se siente equivocado.'],
+ ritmo:['Tienes fe. Lo que no aguantó fue el plan.','Te atrasas un día, luego tres, y ya parece que fallaste. Necesitas algo corto, que tenga sentido y que puedas retomar donde lo dejaste.']
+};
+var DIJO={
+ donde:{ley:'Te quedaste en la Ley, donde se quedan tantos.',profetas:'Te quedaste en los profetas, sin saber a quién le hablaban.',azar:'Lees donde se abre, sin saber en qué parte de la historia estás.',nada:'Casi no has empezado.'},
+ veces:{varias:'Te lo has prometido dos o tres veces.',enero:'Te lo prometes casi cada enero.'},
+ amen:{mucho:'Has dicho «amén» sin entender, más de lo que quisieras.',algo:'Alguna vez dijiste «amén» sin haber entendido.'},
+ siente:{culpa:'Ver tu Biblia cerrada te da culpa.',verguenza:'Te da vergüenza no entenderla después de tantos años.',ganas:'Quieres volver, pero no sabes cómo.',costumbre:'Te acostumbraste a verla cerrada, y eso te preocupa.'},
+ contar:{sueltas:'Si te preguntan de qué trata, solo te salen historias sueltas.',otro:'Si te preguntan de qué trata, mandas la pregunta al pastor.',tema:'Si te preguntan de qué trata, cambias de tema.'}
+};
+var CLASES=[['¿Por qué dejaste de leer la Biblia?',''],['La Creación','El comienzo de la historia'],['La Caída','El problema que toda la Biblia resuelve'],['La Promesa','Abraham y la familia escogida'],['Liberación y pacto','El Éxodo y la Ley'],['Reino, exilio y profetas',''],['Cristo','Donde todo se encuentra'],['La Iglesia','La historia continúa'],['Apocalipsis','El final que responde al comienzo']];
+var PUNTO={
+ ley:[4,'Aquí te quedaste','Levítico responde una pregunta: ¿cómo puede un Dios santo vivir en medio de un pueblo pecador? Cuando la conoces, deja de parecer una lista de reglas. Eso lo ves en la clase 5, y llegas a ella con el hilo de las cuatro anteriores.'],
+ profetas:[5,'Aquí te quedaste','Para ubicar a un profeta basta una pregunta: ¿habló antes, durante o después del exilio? En la clase 6 ves qué pasaba con el pueblo en cada momento, y dónde encaja cada uno.'],
+ azar:[1,'Aquí empieza tu orden','Tú ya lees. Lo que cambia es el orden: desde la clase 2 sigues la historia por donde comienza, y luego puedes abrir en cualquier parte y ubicarte.'],
+ nada:[0,'Aquí empiezas tú','No hace falta saber nada antes. La clase 1 te prepara, y desde la 2 sigues la historia por donde comienza.']
+};
+var RITMO={
+ poco:'Cada clase dura entre 8 y 12 minutos. Con una por día, en 9 días recorres la historia completa.',
+ medio:'Cada clase dura entre 8 y 12 minutos. En media hora ves una y lees su capítulo del e-book. En 9 días recorres la historia completa.',
+ finde:'Cada clase dura entre 8 y 12 minutos. Con dos por fin de semana, en 5 semanas recorres la historia completa.',
+ nose:'Cada clase dura entre 8 y 12 minutos. Si un día no puedes, sigues en la que toca. Aquí no hay racha que perder.'
+};
+
+/* ===== Dibujar ===== */
+function pinta(foco){
+  var p=P[i], h='', hechas=P.slice(0,i).filter(function(x){return x.id}).length;
+  if(obs){obs.disconnect();obs=null;} fijo.classList.remove('on');
+  volver.hidden=(i===0||p.tipo==='carga');
+  document.getElementById('hilo').style.width=Math.max(3,hechas/TOTAL*100)+'%';
+  document.getElementById('prog').setAttribute('aria-valuenow',hechas);
+  document.getElementById('cuenta').textContent=p.id?(hechas+1)+'/'+TOTAL:'';
+
+  if(p.id){
+    h='<div class="paso">'+(p.img?foto(p.img,p.alt,p.pos,i?'baja':''):'');
+    h+=p.h1?'<h1 tabindex="-1">'+p.h1+'</h1>':'<h2 tabindex="-1">'+p.h+'</h2>';
+    if(p.sub)h+='<p class="sub">'+p.sub+'</p>';
+    if(p.q)h+='<p class="preg">'+p.q+'</p>';
+    h+='<div class="ops">'+p.o.map(function(o){return '<button class="op'+(R[p.id]===o[0]?' sel':'')+'" data-v="'+o[0]+'">'+o[1]+'</button>'}).join('')+'</div>';
+    if(p.priv)h+='<p class="priv">No te pedimos nombre ni correo.</p>';
+    h+='</div>';
+  }
+  else if(p.tipo==='puente'){
+    var t=PUENTE[R.freno]||PUENTE.hilo;
+    h='<div class="paso"><h2 tabindex="-1">'+t[0]+'</h2><p class="txt">'+t[1]+'</p>'+
+      '<p class="txt">Le pasó a un hombre en Hechos 8. Iba leyendo a Isaías con todo el interés del mundo. Felipe le preguntó si entendía, y él respondió:</p>'+
+      '<p class="cita">«¿Y cómo podré, si alguno no me enseñare?»</p><p class="ref">Hechos 8:31</p>'+
+      '<p class="txt">Felipe no lo regañó por no entender. <b>Se sentó a su lado y le mostró a Jesús a partir de ese texto.</b></p>'+
+      '<button class="btn" data-sig>Seguir</button></div>';
+  }
+  else if(p.tipo==='hilo'){
+    var a={carnero:'Exacto: fue un carnero.',cordero:'Parece lo lógico, pero fue un carnero.',nose:'Fue un carnero. Y ahí está lo interesante.'}[R.isaac]||'Fue un carnero.';
+    h='<div class="paso"><h2 tabindex="-1">'+a+'</h2>'+
+      '<p class="txt">Isaac preguntó por un cordero. Y Génesis 22 termina sin que aparezca uno.</p>'+
+      '<div class="versos"><div class="verso">'+'<img src="img/carnero.webp" alt="Un carnero con los cuernos trabados en un zarzal" style="object-position:50% 47%"><div><p class="cita">«…y he aquí a sus espaldas un carnero trabado en un zarzal por sus cuernos»</p><p class="ref">Génesis 22:13</p></div></div>'+
+      '<div class="verso"><img src="img/jordan.webp" alt="Gente reunida a la orilla del río Jordán" style="object-position:50% 62%"><div><p style="margin-bottom:10px">Siglos después, junto al Jordán, Juan el Bautista ve venir a Jesús y dice:</p><p class="cita">«He aquí el Cordero de Dios, que quita el pecado del mundo»</p><p class="ref">Juan 1:29</p></div></div></div>'+
+      '<p class="txt">Una pregunta en Génesis. Su respuesta en Juan. <b>Eso es el hilo.</b> Y recorre la Biblia entera.</p>'+
+      '<button class="btn" data-sig>Ir a la última pregunta</button></div>';
+  }
+  else if(p.tipo==='carga'){
+    h='<div class="paso carga"><h2 tabindex="-1">Juntando tus respuestas</h2><ul><li>Dónde te quedaste</li><li>Qué te frena</li><li>Cuánto tiempo tienes</li></ul></div>';
+  }
+  else h=resultado();
+
+  app.innerHTML=h; scrollTo(0,0); guarda();
+  if(foco){var t2=app.querySelector('h1,h2'); if(t2)t2.focus({preventScroll:true});}
+  if(p.tipo==='carga'){
+    var li=app.querySelectorAll('li');
+    [250,750,1250].forEach(function(ms,n){setTimeout(function(){li[n].classList.add('on')},ms)});
+    setTimeout(function(){ if(P[i].tipo==='carga') avanza(); },1900);
+  }
+  if(p.tipo==='resultado') trasResultado();
+}
+
+function resultado(){
+  var r=RES[R.freno]||RES.hilo, pu=PUNTO[R.donde]||PUNTO.nada;
+  var d=['donde','veces','amen','siente','contar'].map(function(k){return (DIJO[k]||{})[R[k]]}).filter(Boolean);
+  var h='<div class="paso res">'+foto('manana','La misma mujer, de mañana, leyendo tranquila su Biblia','62% 50%');
+  h+='<h1 class="tit" tabindex="-1">'+r[0]+'</h1><p>'+r[1]+'</p>';
+  if(d.length)h+='<section><h2>Esto nos contaste</h2><ul class="dijiste">'+d.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><p class="txt">Nada de eso mide tu fe. Dice que has intentado leer <b>66 libros sin que nadie te mostrara la historia que los une.</b></p></section>';
+  h+='<section><h2>Tu camino para retomarla</h2><p class="txt">'+pu[2]+'</p><ol class="mapa">'+CLASES.map(function(c,n){
+      return '<li data-n="'+(n+1)+'"'+(n===pu[0]?' class="tu"':'')+'>'+(n===pu[0]?'<em>'+pu[1]+'</em>':'')+c[0]+(c[1]?'<small>'+c[1]+'</small>':'')+'</li>'}).join('')+'</ol>'+
+     '<p class="txt">'+(RITMO[R.tiempo]||RITMO.poco)+'</p></section>';
+  h+='<section><h2>Ese camino ya está hecho</h2><p class="txt">Se llama <b>66 Libros, Una Historia</b>. Son conexiones como la que acabas de ver entre Génesis y Juan, paso a paso, de la Creación a Apocalipsis.</p><div class="recibe">'+
+     '<div><img src="img/celular.webp" alt="Una clase animada en el celular" style="object-position:50% 34%"><span><h3>9 clases en video</h3><p>Cortas y animadas, en español.</p></span></div>'+
+     '<div><img src="img/mapa.webp" alt="El mapa de la historia, en una página" style="object-position:50% 47%"><span><h3>Mapa y plan de 30 días</h3><p>La historia completa en una página, y un plan para leerla en orden.</p></span></div>'+
+     '<div><img src="img/manana.webp" alt="Lectura tranquila en la mesa" style="object-position:66% 50%"><span><h3>El e-book</h3><p>Los 9 capítulos en PDF, para subrayar y volver a consultar.</p></span></div></div></section>';
+  h+='<section><div class="pastor"><img src="img/pastor-fernando.webp" alt="Pastor Fernando Batista"><div><h3>Te lo enseña el pastor Fernando Batista</h3></div></div>'+
+     '<p class="txt">«Yo no era cristiano. Conocí a Jesús, recibí un llamado y me preparé en teología con una misión: mostrar el Evangelio de forma sencilla, sin perder la profundidad.»</p>'+
+     '<p class="txt">Lo que no vas a encontrar aquí: promesas de prosperidad ni de sanidad. Vas a encontrar la Biblia, en su contexto.</p></section>';
+  h+='<div class="oferta" id="oferta"><h2>Vuelve a abrir tu Biblia, ahora con el hilo en la mano</h2><ul><li>9 clases en video</li><li>E-book «66 Libros, Una Historia»</li><li>Mapa de la historia en una página</li><li>Plan de lectura de 30 días</li></ul>'+
+     '<div class="precio"><small>US$</small>9,90</div><p class="local" id="local"></p><p class="nota" id="nota">Se cobra en tu moneda local, al cambio del día.</p>'+
+     '<p class="nota">Un solo pago. Sin mensualidades.</p>'+
+     '<a class="btn" id="pagar" href="'+enlace()+'">Quiero recuperar el hilo</a>'+
+     '<div class="chips" id="chips"></div><p class="seg">Tienes 7 días para probarlo. Si no es para ti, te devolvemos todo tu dinero.</p></div>';
+  h+='<section><h2>Antes de decidir</h2>'+
+     '<details><summary>¿Y si vuelvo a dejarlo a medias?</summary><p>Puede pasar un día o una semana. Por eso las clases son cortas y el mapa te ayuda a ver en qué parte de la historia vas. Retomas donde te quedaste.</p></details>'+
+     '<details><summary>Soy nuevo en la fe. ¿Voy a entender?</summary><p>Sí. No necesitas saber teología. Empieza desde cero, con palabras sencillas.</p></details>'+
+     '<details><summary>¿Con qué Biblia lo sigo?</summary><p>Con una Biblia de 66 libros, en la versión que ya tienes. Las citas son de la Reina-Valera 1960.</p></details>'+
+     '<details><summary>¿Cómo recibo el acceso?</summary><p>Cuando se confirma el pago, Hotmart te manda un correo con tu acceso. Entras desde el celular o la computadora.</p></details></section>'+
+     '<footer>Citas bíblicas: Reina-Valera 1960.<br>Pastor Fernando · Teología sin complicaciones.<br><button id="otra" style="border:0;background:none;text-decoration:underline;cursor:pointer;padding:12px">Responder otra vez</button></footer></div>';
+  return h;
+}
+
+/* Pasa los UTM del anuncio al pago y marca que vino del quiz */
+function enlace(){
+  var q=new URLSearchParams(location.search); q.delete('pais'); if(!q.get('src'))q.set('src','quiz');
+  return (CHECKOUT+'&'+q.toString()).replace(/&/g,'&amp;').replace(/"/g,'%22');
+}
+function trasResultado(){
+  /* Precios verificados en el checkout de Hotmart el 23/12/2026. Probar: ?pais=mx, co, pe */
+  var L={MX:['$242 pesos mexicanos','IVA incluido. ',['Tarjeta','OXXO','Mercado Pago','Kueski']],CO:['$36.400 pesos colombianos','',['Nequi','PSE','Efecty','Tarjeta']],PE:['37 soles','',['Yape','PagoEfectivo','Tarjeta']]};
+  var tz=''; try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+  var c=/^America\/(Mexico_City|Cancun|Merida|Monterrey|Matamoros|Chihuahua|Ciudad_Juarez|Ojinaga|Mazatlan|Bahia_Banderas|Hermosillo|Tijuana)$/.test(tz)?'MX':tz==='America/Bogota'?'CO':tz==='America/Lima'?'PE':'';
+  var m=/[?&]pais=(mx|co|pe)\b/i.exec(location.search); if(m)c=m[1].toUpperCase();
+  if(L[c]){
+    document.getElementById('local').textContent='Unos '+L[c][0];
+    document.getElementById('nota').textContent=L[c][1]+'Puede variar un poco con el cambio del día.';
+    document.getElementById('chips').innerHTML=L[c][2].map(function(x){return '<span>'+x+'</span>'}).join('');
+  }
+  mide('trackCustom','QuizResultado');
+  var of=document.getElementById('oferta'), visto=false;
+  obs=new IntersectionObserver(function(es){
+    var v=es[0].isIntersecting; fijo.classList.toggle('on',!v&&scrollY>500);
+    if(v&&!visto){visto=true;mide('track','ViewContent',{content_name:'66 Libros, Una Historia',value:9.90,currency:'USD'});}
+  },{threshold:.15}); obs.observe(of);
+  document.getElementById('pagar').addEventListener('click',function(){mide('trackCustom','ClicCheckout')});
+  document.getElementById('otra').addEventListener('click',function(){R={};i=0;pinta(true)});
+}
+addEventListener('scroll',function(){
+  if(P[i].tipo!=='resultado')return; var o=document.getElementById('oferta'); if(!o)return;
+  var b=o.getBoundingClientRect(); fijo.classList.toggle('on',scrollY>500&&!(b.top<innerHeight*.85&&b.bottom>0));
+},{passive:true});
+
+/* ===== Mover ===== */
+var pausa=false;
+function avanza(){ if(i<P.length-1){i++; if(P[i].id)mide('trackCustom','QuizPaso',{paso:P.slice(0,i+1).filter(function(x){return x.id}).length}); pinta(true);} }
+app.addEventListener('click',function(e){
+  var o=e.target.closest('.op');
+  if(o&&!pausa){ pausa=true; app.querySelectorAll('.op').forEach(function(x){x.classList.toggle('sel',x===o)}); R[P[i].id]=o.dataset.v; setTimeout(function(){pausa=false;avanza()},280); }
+  else if(e.target.closest('[data-sig]')) avanza();
+});
+volver.addEventListener('click',function(){ if(pausa||!i)return; i--; if(P[i].tipo==='carga')i--; pinta(true); });
+if(P[i]&&P[i].tipo==='carga')i--;
+pinta(false);
+/* Deja listas las fotos siguientes */
+addEventListener('load',function(){['cuaderno','iglesia','culpa','monte','carnero','jordan','manana'].forEach(function(n){new Image().src='img/'+n+'.webp'})});
+</script>
+</body>
+</html>
